@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 16 185 129;
+    --primary-foreground: 255 255 255;
+    --background: 248 250 252;
+    --card: 255 255 255;
+    --border: 226 232 240;
+  }
+
+  .dark {
+    --background: 9 13 22;
+    --card: 15 23 42;
+    --border: 30 41 59;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-glass;
+  }
+  
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:shadow-glass-lg hover:border-emerald-500/30 dark:hover:border-emerald-500/30;
+  }
+
+  .glass-header {
+    @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80;
+  }
+
+  .glass-dropdown {
+    @apply bg-white/95 dark:bg-slate-900/95 backdrop-blur-lg border border-slate-200 dark:border-slate-800 shadow-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-600 dark:from-emerald-400 dark:via-teal-300 dark:to-cyan-400;
+  }
+
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 via-blue-600 to-indigo-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-300;
+  }
+
+  .bg-medical-cross-pattern {
+    background-color: #0b132b;
+    background-image: 
+      radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(59, 130, 246, 0.28) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.45) 0%, #030712 100%),
+      url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%2338bdf8' fill-opacity='0.12' fill-rule='evenodd'%3E%3Cpath d='M25 17h6v8h8v6h-8v8h-6v-8h-8v-6h8v-8z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .bg-medical-cross-luminous {
+    background-color: #0a1128;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(56, 189, 248, 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(37, 99, 235, 0.35) 0%, transparent 60%),
+      linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(11, 19, 43, 0.98) 100%),
+      url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 13h6v8h8v6h-8v8h-6v-8h-8v-6h8v-8z' fill='%2360a5fa' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full hover:bg-slate-400 dark:hover:bg-slate-600;
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  @apply rounded-xl shadow-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-0 border border-slate-100 dark:border-slate-800 !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* Print styles for Prescriptions & Invoices */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-area, .printable-area * {
+    visibility: visible;
+  }
+  .printable-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
