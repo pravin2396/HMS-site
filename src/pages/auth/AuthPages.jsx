@@ -428,3 +428,4 @@ export const ResetPasswordPage = () => {
     </div>
   );
 };
+console.log('AuthPages.jsx loaded');
